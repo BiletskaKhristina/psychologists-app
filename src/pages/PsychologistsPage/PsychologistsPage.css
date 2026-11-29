@@ -1,5 +1,5 @@
 /* ==========================================================
-   1. ЗАГАЛЬНА СІТКА ТА ФОН СТОРІНКИ
+1. ЗАГАЛЬНА СІТКА ТА ФОН СТОРІНКИ
    ========================================================== */
 .psychologists-page {
     background-color: #F3F3F3;
@@ -8,7 +8,7 @@
     font-family: 'Inter', sans-serif;
     box-sizing: border-box;
     padding-bottom: 100px;
-    /* Від кнопки до низу сторінки */
+    overflow-x: hidden;
 }
 
 .psychologists-container {
@@ -16,26 +16,26 @@
     max-width: 1440px;
     margin: 0 auto;
     padding: 0 128px;
-    /* Відступи зліва / справа */
     box-sizing: border-box;
     position: relative;
 }
 
 /* ==========================================================
-   4. ШАПКА
+2. ШАПКА (НА ВСЮ ШИРИНУ ЕКРАНА З НИЖНЬОЮ ЛІНІЄЮ)
    ========================================================== */
 .header {
-    width: 100%;
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 0 128px;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
     height: 96px;
-    background-color: #F3F3F3;
-    border-bottom: 1px solid rgba(25, 26, 21, 0.1);
-    box-sizing: border-box;
+    padding: 0 128px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    background-color: transparent;
+    border-bottom: 1px solid rgba(25, 26, 21, 0.1);
+    box-sizing: border-box;
 }
 
 .register-action-btn {
@@ -55,7 +55,6 @@
     font-size: 20px;
     line-height: 24px;
     letter-spacing: -0.02em;
-    /* Логотип: -2% */
     display: flex;
     align-items: center;
     cursor: pointer;
@@ -80,7 +79,6 @@
 .nav {
     display: flex;
     gap: 40px;
-    /* Відстань між пунктами навігації */
     position: relative;
 }
 
@@ -91,7 +89,6 @@
     line-height: 20px;
     font-weight: 400;
     letter-spacing: -0.01em;
-    /* Навігація: -1% */
     position: relative;
 }
 
@@ -161,11 +158,10 @@
 }
 
 /* ==========================================================
-   5. ФІЛЬТР І ВИПАДАЮЧЕ МЕНЮ
+3. ФІЛЬТР І ВИПАДАЮЧЕ МЕНЮ
    ========================================================== */
 .filter-wrapper {
     margin-top: 64px;
-    /* Від шапки до підпису фільтра */
     position: relative;
     width: 226px;
 }
@@ -177,7 +173,6 @@
     font-weight: 500;
     color: #8A8A89;
     margin-bottom: 8px;
-    /* Від підпису до поля */
 }
 
 .filter-dropdown-box {
@@ -214,7 +209,6 @@
 .filter-menu {
     position: absolute;
     top: 78px;
-    /* 48px поле + 8px відступ + 22px підпис/маржин */
     left: 0;
     width: 226px;
     background-color: #FFFFFF;
@@ -225,7 +219,6 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    /* Проміжок між пунктами */
     z-index: 10;
 }
 
@@ -234,7 +227,6 @@
     line-height: 20px;
     font-weight: 400;
     color: rgba(25, 26, 21, 0.3);
-    /* Неактивні пункти меню */
     cursor: pointer;
     transition: color 0.15s;
 }
@@ -242,35 +234,30 @@
 .filter-menu-item.active,
 .filter-menu-item:hover {
     color: #191A15;
-    /* Активний пункт */
     font-weight: 500;
 }
 
 /* ==========================================================
-   6. КАРТКИ ПСИХОЛОГІВ (ЗАГАЛЬНИЙ КОНТЕЙНЕР)
+4. КАРТКИ ПСИХОЛОГІВ
    ========================================================== */
 .psychologists-list {
     margin-top: 32px;
-    /* Від фільтра до першої картки */
     display: flex;
     flex-direction: column;
     gap: 32px;
-    /* Відстань між картками */
 }
 
 .psychologist-card {
-    width: 1184px;
+    width: 100%;
+    max-width: 1184px;
     background-color: #FBFBFB;
     border-radius: 24px;
     padding: 24px;
-    /* Внутрішні відступи */
     box-sizing: border-box;
     display: flex;
     gap: 24px;
-    /* Проміжок між колонками (аватар та контент) */
 }
 
-/* Аватар */
 .card-avatar-wrapper {
     flex-shrink: 0;
 }
@@ -313,12 +300,11 @@
     border-radius: 50%;
 }
 
-/* Текстова колонка (праворуч) */
 .card-content-area {
     flex-grow: 1;
     display: flex;
     flex-direction: column;
-    width: 992px;
+    min-width: 0;
 }
 
 .card-top-row {
@@ -326,13 +312,13 @@
     justify-content: space-between;
     align-items: flex-start;
     margin-bottom: 24px;
+    gap: 16px;
 }
 
 .card-titles {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    /* Від підпису професії до імені */
 }
 
 .card-profession {
@@ -395,12 +381,9 @@
     justify-content: center;
 }
 
-/* Бейджі характеристик */
 .badges-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    /* Вертикальний проміжок між рядами — 8, горизонтальний між бейджами — 4 */
     row-gap: 8px;
     column-gap: 4px;
     margin-bottom: 24px;
@@ -423,17 +406,14 @@
     color: #191A15;
 }
 
-/* Опис */
 .card-description {
     font-size: 16px;
     line-height: 20px;
     font-weight: 400;
     color: rgba(25, 26, 21, 0.5);
-    /* 50% непрозорість */
     margin: 0 0 14px 0;
 }
 
-/* Посилання розгортання (Read more) */
 .read-more-link {
     background: transparent;
     border: none;
@@ -449,11 +429,10 @@
 }
 
 /* ==========================================================
-   9. РОЗГОРНУТИЙ СТАН (ВІДГУКИ ТА КНОПКА ЗАПИСУ)
+5. РОЗГОРНУТИЙ СТАН (ВІДГУКИ ТА КНОПКА ЗАПИСУ)
    ========================================================== */
 .expanded-section {
     margin-top: 34px;
-    /* 48px від опису мінус 14px стандартного відступу */
     display: flex;
     flex-direction: column;
 }
@@ -462,7 +441,6 @@
     display: flex;
     flex-direction: column;
     gap: 25px;
-    /* Між відгуками */
     max-width: 758px;
     margin-bottom: 40px;
 }
@@ -523,7 +501,6 @@
     margin: 0;
 }
 
-/* 10. Кнопка запису */
 .appointment-btn {
     width: 227px;
     height: 48px;
@@ -537,7 +514,6 @@
     line-height: 20px;
     font-weight: 500;
     letter-spacing: -0.01em;
-    /* -1% міжлітерний */
     color: #FBFBFB;
     cursor: pointer;
     transition: opacity 0.2s;
@@ -548,11 +524,10 @@
 }
 
 /* ==========================================================
-   7. КНОПКА ЗАВАНТАЖЕННЯ (LOAD MORE)
+6. КНОПКА ЗАВАНТАЖЕННЯ (LOAD MORE)
    ========================================================== */
 .load-more-wrapper {
     margin-top: 64px;
-    /* Від останньої картки до кнопки завантаження */
     display: flex;
     justify-content: center;
 }
@@ -570,7 +545,6 @@
     line-height: 20px;
     font-weight: 500;
     letter-spacing: -0.01em;
-    /* -1% міжлітерний */
     color: #FBFBFB;
     cursor: pointer;
     transition: opacity 0.2s;
@@ -579,10 +553,17 @@
 .load-more-btn:hover {
     opacity: 0.9;
 }
-/* Планшети (до 1024px) */
+
+/* ==========================================================
+7. АДАПТИВНІ БРЕЙКПОЇНТИ
+   ========================================================== */
 @media screen and (max-width: 1024px) {
     .psychologists-container {
-        padding: 0 16px;
+        padding: 0 24px;
+    }
+
+    .header {
+        padding: 0 24px;
     }
 
     .nav {
@@ -590,20 +571,20 @@
     }
 }
 
-/* Планшети та великі мобільні (до 768px) */
 @media screen and (max-width: 768px) {
     .header {
+        height: auto;
         flex-direction: column;
+        align-items: center;
         gap: 16px;
         margin-bottom: 32px;
-        padding: 16px 0;
+        padding: 16px 20px;
     }
 
     .nav {
         gap: 16px;
     }
 
-    /* Перетворюємо картку психолога на вертикальну колонку для мобільних */
     .psychologist-card {
         flex-direction: column;
         padding: 16px;
@@ -615,24 +596,19 @@
         justify-content: center;
     }
 
-    .badges-grid {
-        grid-template-columns: 1fr;
-        /* На вузьких екранах бейджі в один стовпчик */
-    }
-
     .appointment-modal-container {
         padding: 24px 20px;
         border-radius: 20px;
     }
 }
 
-/* Маленькі мобільні пристрої (від 320px до 480px) */
 @media screen and (max-width: 480px) {
     .psychologists-container {
         padding: 0 12px;
     }
 
     .header {
+        padding: 14px 12px;
         align-items: stretch;
         text-align: center;
     }
@@ -664,7 +640,6 @@
         justify-content: space-between;
     }
 
-    /* Модалки на весь екран з невеликим відступом на 320px */
     .appointment-modal-container {
         padding: 20px 16px;
         max-height: 95vh;

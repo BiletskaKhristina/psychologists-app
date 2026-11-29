@@ -1,7 +1,5 @@
-
 .home-page {
     background-color: #EBF3F0;
-    /* Твій світлий сіро-м'ятний відтінок фону */
     min-height: 100vh;
     width: 100%;
     font-family: 'Inter', sans-serif;
@@ -11,18 +9,17 @@
 }
 
 .header {
-    width: 100%;
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 0 128px;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
     height: 96px;
+    padding: 0 128px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: #EBF3F0;
-    /* Робимо фон шапки таким же, як і на сторінці */
+    background-color: transparent;
     border-bottom: 1px solid rgba(25, 26, 21, 0.1);
-    /* Тоненька лінія-розділювач */
     box-sizing: border-box;
 }
 
@@ -35,8 +32,8 @@
     position: relative;
     z-index: 2;
     background-color: transparent;
-    /* Основна частина прозоріша і наслідує м'ятний фон сторінки */
 }
+
 .home-page::after {
     content: '';
     position: absolute;
@@ -49,9 +46,6 @@
     pointer-events: none;
     z-index: 1;
 }
-
-
-
 
 .logo {
     font-size: 20px;
@@ -366,15 +360,15 @@
     margin-top: 22px;
 }
 
-
 /* ==========================================
    АДАПТИВНІ БРЕЙКПОЇНТИ
    ========================================== */
 
-/* Планшети (до 1024px) */
 @media screen and (max-width: 1024px) {
+    .home-container {
+        padding: 0 24px;
+    }
 
-    .home-container,
     .header {
         padding: 0 24px;
     }
@@ -393,7 +387,6 @@
     }
 }
 
-/* Планшети та великі телефони (до 768px) */
 @media screen and (max-width: 768px) {
     .header {
         flex-direction: column;
@@ -466,12 +459,13 @@
     }
 }
 
-/* Маленькі мобільні пристрої (320px — 480px) */
 @media screen and (max-width: 480px) {
-
-    .home-container,
-    .header {
+    .home-container {
         padding: 0 12px;
+    }
+
+    .header {
+        padding: 14px 12px;
     }
 
     .nav {
