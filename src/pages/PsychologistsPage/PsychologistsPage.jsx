@@ -44,16 +44,23 @@ export const PsychologistsPage = () => {
     'Not popular'
   ];
 
-  // Слідкуємо за станом авторизації у Firebase
+  // Слідкуємо за станом авторизації у Firebase та ховаємо обране, коли юзер розлогінений
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setCurrentUser(user);
+      if (!user) {
+        setFavorites({});
+      } else {
+        const savedFavorites = JSON.parse(localStorage.getItem('psychologists_favorites')) || {};
+        setFavorites(savedFavorites);
+      }
     });
     return () => unsubscribe();
   }, []);
 
   const handleLogout = async () => {
     try {
+      setFavorites({});
       await signOut(auth);
       navigate('/');
     } catch (error) {
@@ -82,9 +89,6 @@ export const PsychologistsPage = () => {
         } else {
           console.log("No data available");
         }
-
-        const savedFavorites = JSON.parse(localStorage.getItem('psychologists_favorites')) || {};
-        setFavorites(savedFavorites);
       } catch (error) {
         console.error('Error fetching psychologists:', error);
       }
@@ -177,7 +181,7 @@ export const PsychologistsPage = () => {
               Psychologists
               <span className="active-dot"></span>
             </a>
-            <a href="/favorites" className="nav-link">Favorites</a>
+            {currentUser && <a href="/favorites" className="nav-link">Favorites</a>}
           </nav>
 
           <div className="auth-header-section">
@@ -195,12 +199,20 @@ export const PsychologistsPage = () => {
                 <button className="logout-action-btn" onClick={handleLogout}>Log out</button>
               </>
             ) : (
-              <button 
-                className="logout-action-btn" 
-                onClick={() => setAuthModal({ isOpen: true, isRegister: false })}
-              >
-                Log in
-              </button>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button 
+                  className="logout-action-btn" 
+                  onClick={() => setAuthModal({ isOpen: true, isRegister: false })}
+                >
+                  Log in
+                </button>
+                <button 
+                  className="register-action-btn" 
+                  onClick={() => setAuthModal({ isOpen: true, isRegister: true })}
+                >
+                  Registration
+                </button>
+              </div>
             )}
           </div>
         </header>
@@ -241,7 +253,7 @@ export const PsychologistsPage = () => {
           {displayedPsychologists.map((item) => {
             const cardId = item.id;
             const isExpanded = expandedCards[cardId];
-            const isFav = Boolean(favorites[cardId]);
+            const isFav = Boolean(currentUser) && Boolean(favorites[cardId]);
 
             return (
               <div key={cardId} className="psychologist-card">

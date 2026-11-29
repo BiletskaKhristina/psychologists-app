@@ -25,12 +25,9 @@
    4. ШАПКА
    ========================================================== */
 .header {
-    width: 100vw;
-    position: relative;
-    left: 50%;
-    right: 50%;
-    margin-left: -50vw;
-    margin-right: -50vw;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
     padding: 0 128px;
     height: 96px;
     background-color: #F3F3F3;
@@ -39,6 +36,19 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+}
+
+.register-action-btn {
+    width: 171px;
+    height: 48px;
+    background: #54BE96;
+    border: none;
+    border-radius: 30px;
+    color: #FBFBFB;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
 }
 
 .logo {
